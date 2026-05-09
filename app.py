@@ -7,10 +7,12 @@ from textblob import TextBlob
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 import numpy as np
-
+from dotenv import load_dotenv
+import os
 # =========================
 # PAGE CONFIG
 # =========================
+load_dotenv()
 
 st.set_page_config(
     page_title="YouTube Trend Analyzer",
@@ -97,11 +99,17 @@ st.markdown(
 # =========================
 # API KEY
 # =========================
+API_KEY =  os.getenv("API_KEY")
+if not API_KEY:
+    st.error("❌ API Key not found. Please check your .env file")
+    st.stop()
 
-API_KEY = "AIzaSyBMCwovh5yW5EQlRJj3lzsXM4450hSD8LQ"
-
-youtube = build('youtube', 'v3', developerKey=API_KEY)
-
+# Build YouTube API
+youtube = build(
+    'youtube',
+    'v3',
+    developerKey=API_KEY
+)
 # =========================
 # SIDEBAR
 # =========================
